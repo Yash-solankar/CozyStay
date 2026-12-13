@@ -1,5 +1,4 @@
-<% layout("/layouts/boilerplate")-%>
-        <!-- <h3>All Listings</h3> -->
+<!-- <% layout("/layouts/boilerplate")-%>
         <div id="filters">
             <div class="filter">
                 <div><i class="fa-solid fa-fire"></i></div>
@@ -87,4 +86,383 @@
             
         }
     });
+</script> -->
+
+
+<% layout("/layouts/boilerplate")-%>
+
+<style>
+  .listing-index-wrapper {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
+    box-sizing: border-box;
+  }
+
+  .homepage-menu-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .filters-carousel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    overflow: hidden;
+  }
+
+  .carousel-fade-mask {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    z-index: 4;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    opacity: 0;
+  }
+
+  .carousel-fade-mask.left-mask {
+    left: 0;
+    background: linear-gradient(to right, #ffffff 40%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .carousel-fade-mask.right-mask {
+    right: 0;
+    background: linear-gradient(to left, #ffffff 40%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .filters-scroll-lane {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 6px;
+    padding-left: 5px;
+    padding-right: 5px;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  .filters-scroll-lane::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .carousel-nav-btn:hover {
+    transform: translateY(-50%) scale(1.05);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  }
+
+  .carousel-nav-btn.prev-btn {
+    left: 0;
+  }
+
+  .carousel-nav-btn.next-btn {
+    right: 0;
+  }
+
+  .filter-node {
+    text-align: center;
+    opacity: 0.65;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity 0.15s ease-in-out;
+  }
+
+  .filter-node:hover {
+    opacity: 1;
+  }
+
+  .filter-node i {
+    font-size: 1.35rem;
+    color: #222;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .filter-node p {
+    font-size: 0.75rem;
+    margin: 0;
+    font-weight: 500;
+    color: #222;
+  }
+
+  .tax-box-wrapper {
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    height: 3.25rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    flex-shrink: 0;
+    width: 250px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    box-sizing: border-box;
+  }
+
+  .tax-box-wrapper .form-switch {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0;
+    margin: 0;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .tax-box-wrapper .form-check-input {
+    margin: 0;
+    cursor: pointer;
+    width: 2.5em;
+    height: 1.25em;
+    flex-shrink: 0;
+    float: none;
+  }
+
+  .tax-box-wrapper .form-check-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #222;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 991.98px) {
+    .homepage-menu-container {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.25rem;
+    }
+    .filters-carousel-wrapper {
+      width: 100%;
+    }
+    .tax-box-wrapper {
+      width: 100%;
+    }
+  }
+
+  .listing-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .listing-card {
+    border: none !important;
+    background-color: transparent !important;
+    margin-bottom: 1.5rem;
+  }
+
+  .listing-card img {
+    border-radius: 1rem !important;
+    width: 100%;
+    height: 20rem;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 0.75rem 0px !important;
+  }
+
+  .tax-info {
+    display: none;
+    color: #717171;
+    font-style: normal;
+    font-weight: 500;
+  }
+</style>
+
+<div class="listing-index-wrapper">
+    <div class="homepage-menu-container">
+        
+        <div class="filters-carousel-wrapper">
+            <div class="carousel-fade-mask left-mask" id="leftFadeMask"></div>
+            <button class="carousel-nav-btn prev-btn" id="prevFilterBtn" type="button">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <div class="filters-scroll-lane" id="filtersScrollLane">
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-fire"></i></div>
+                    <p>Trending</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-bed"></i></div>
+                    <p>Rooms</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-mountain-city"></i></div>
+                    <p>Iconic Cities</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-mountain"></i></div>
+                    <p>Mountains</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-brands fa-fort-awesome"></i></div>
+                    <p>Castles</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-person-swimming"></i></div>
+                    <p>Amazing Pools</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-campground"></i></div>
+                    <p>Camping</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-cow"></i></div>
+                    <p>Farms</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-regular fa-snowflake"></i></div>
+                    <p>Arctic</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-igloo"></i></div>
+                    <p>Domes</p>
+                </div>
+                <div class="filter-node">
+                    <div><i class="fa-solid fa-ship"></i></div>
+                    <p>Boats</p>
+                </div>
+            </div>
+
+            <div class="carousel-fade-mask right-mask" id="rightFadeMask"></div>
+            <button class="carousel-nav-btn next-btn" id="nextFilterBtn" type="button">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="tax-box-wrapper">
+            <div class="form-check-reverse form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+                <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 mt-1">
+        <% for(let listing of allListings) { %>
+            <div class="col">
+                <a href="/listings/<%=listing._id%>" class="listing-link">
+                    <div class="card listing-card h-100">
+                        <img src="<%= listing.image.url%>" class="card-img-top" alt="listing_image">
+                        <div class="card-img-overlay"></div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                <b class="d-block text-truncate mb-1"><%= listing.title%></b>
+                                <span class="text-secondary">₹ <%= listing.price.toLocaleString("en-IN")%></span> / night
+                                <span class="tax-info ms-2">&nbsp;&nbsp;+18% GST</span>
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        <% } %>
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const taxSwitch = document.getElementById("switchCheckDefault");
+        if (taxSwitch) {
+            taxSwitch.addEventListener("change", (e) => {
+                const taxInfo = document.getElementsByClassName("tax-info");
+                for (let info of taxInfo) {
+                    if (e.target.checked) {
+                        info.style.display = "inline";
+                    } else {
+                        info.style.display = "none";
+                    }
+                }
+            });
+        }
+
+        const scrollLane = document.getElementById("filtersScrollLane");
+        const prevBtn = document.getElementById("prevFilterBtn");
+        const nextBtn = document.getElementById("nextFilterBtn");
+        const leftMask = document.getElementById("leftFadeMask");
+        const rightMask = document.getElementById("rightFadeMask");
+
+        if (scrollLane && prevBtn && nextBtn && leftMask && rightMask) {
+            function updateNavButtons() {
+                const scrollLeft = scrollLane.scrollLeft;
+                const maxScroll = scrollLane.scrollWidth - scrollLane.clientWidth;
+                
+                if (scrollLeft <= 5) {
+                    prevBtn.style.opacity = "0";
+                    prevBtn.style.pointerEvents = "none";
+                    leftMask.style.opacity = "0";
+                } else {
+                    prevBtn.style.opacity = "1";
+                    prevBtn.style.pointerEvents = "auto";
+                    leftMask.style.opacity = "1";
+                }
+
+                if (scrollLeft >= maxScroll - 5) {
+                    nextBtn.style.opacity = "0";
+                    nextBtn.style.pointerEvents = "none";
+                    rightMask.style.opacity = "0";
+                } else {
+                    nextBtn.style.opacity = "1";
+                    nextBtn.style.pointerEvents = "auto";
+                    rightMask.style.opacity = "1";
+                }
+            }
+
+            nextBtn.addEventListener("click", () => {
+                scrollLane.scrollBy({ left: 240, behavior: "smooth" });
+            });
+
+            prevBtn.addEventListener("click", () => {
+                scrollLane.scrollBy({ left: -240, behavior: "smooth" });
+            });
+
+            scrollLane.addEventListener("scroll", updateNavButtons);
+            window.addEventListener("resize", updateNavButtons);
+            
+            setTimeout(updateNavButtons, 150);
+        }
+    });
 </script>
+
+
+
+
+
+

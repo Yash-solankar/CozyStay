@@ -27,35 +27,51 @@
 .navbar-brand:hover{
   color: #fc3240;
 }
+
+/* FIX: Targets both .collapsing (during animation) and .collapse.show (when fully open) */
+@media (max-width: 767.98px) {
+  #navbarNavAltMarkup.collapsing,
+  #navbarNavAltMarkup.collapse.show {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 0.5rem;
+  }
+}
 </style>
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
-  <div class="container-fluid">
+
+<nav class="navbar navbar-expand-md bg-white border-bottom sticky-top py-2">
+  <div class="container-fluid px-3 px-md-5">
     <a class="navbar-brand" href="/listings"><b>CozyStay</b></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
       aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+    
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      
       <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link py-1 py-md-0" href="/listings">Explore</a>
       </div>
+      
       <% if (!["/login", "/signup"].includes(currentPath)) { %>
-      <div class="navbar-nav ms-auto">
+      <div class="navbar-nav ms-auto my-2 my-md-0">
         <form class="d-flex" role="search">
           <input class="form-control me-2 search-inp" type="search" placeholder="Search destinations"/>
-          <button class="btn search-btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
+          <button class="btn search-btn text-nowrap d-flex align-items-center" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Search</button>
         </form>
       </div>
       <% } %>
 
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" href="/listings/new">CozyStay your home</a>
+      <div class="navbar-nav ms-auto gap-1 gap-md-0">
+        <a class="nav-link py-1 py-md-0 text-nowrap" href="/listings/new">CozyStay your home</a>
         <% if(!currUser){%>
-          <a class="nav-link" href="/signup"><b>Sign up</b></a>
-          <a class="nav-link" href="/login"><b>Log in</b></a>
+          <a class="nav-link py-1 py-md-0" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link py-1 py-md-0" href="/login"><b>Log in</b></a>
           <%}%>
             <% if(currUser){%>
-              <a class="nav-link" href="/logout"><b>Log out</b></a>
+              <a class="nav-link py-1 py-md-0" href="/logout"><b>Log out</b></a>
               <%}%>
       </div>
     </div>

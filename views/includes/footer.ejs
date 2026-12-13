@@ -1,62 +1,126 @@
+<style>
+  .footer-wrapper-box {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .footer-brand-title {
+    color: #fe424d;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  
+  .footer-links-header {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  
+  .footer-nav-link {
+    display: block;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: opacity 0.15s ease-in-out;
+    opacity: 0.75;
+  }
+  
+  .footer-nav-link:hover {
+    text-decoration: underline !important;
+    opacity: 1;
+  }
 
-<footer class="footer">
-  <div class="footer-content">
+  .footer-social-icons i {
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease-in-out;
+  }
 
-    <!-- Brand -->
-    <div class="footer-brand">
-      <h3>
-        <i class="fa-solid fa-mountain-city"></i>
-        CozyStay
-      </h3>
+  .footer-social-icons i:hover {
+    opacity: 0.7;
+  }
+</style>
 
-      <p>
-        Discover unique stays, cabins and unforgettable experiences around the world.
-      </p>
+<!-- Clean, native Bootstrap responsive footer system container -->
+<footer class="footer py-5 mt-5 footer-wrapper-box">
+  <div class="container-fluid px-3 px-md-5">
+    
+    <!-- Core layout row handling grid column partitions cleanly across viewports -->
+    <div class="row g-4 justify-content-between">
 
-      <div class="social-icons">
-        <i class="fa-brands fa-instagram"></i>
-        <i class="fa-brands fa-facebook-f"></i>
-        <i class="fa-brands fa-x-twitter"></i>
-        <i class="fa-brands fa-linkedin-in"></i>
+      <!-- Column 1: Brand (Spans full width on mobile, 3 columns on large screens) -->
+      <div class="col-12 col-md-6 col-lg-3">
+        <div class="footer-brand">
+          <h3 class="footer-brand-title mb-3 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-mountain-city"></i> CozyStay
+          </h3>
+          <p class="small lh-base mb-3 text-white-50">
+            Discover unique stays, cabins and unforgettable experiences around the world.
+          </p>
+          <div class="footer-social-icons d-flex gap-3 text-white">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+            <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2: Explore -->
+      <div class="col-12 col-sm-6 col-md-6 col-lg-2">
+        <div class="footer-column text-white">
+          <h6 class="footer-links-header text-uppercase mb-3">Explore</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="/listings" class="footer-nav-link text-white">Amazing Views</a>
+            <a href="/listings" class="footer-nav-link text-white">Trending</a>
+            <a href="/listings" class="footer-nav-link text-white">Camping</a>
+            <a href="/listings" class="footer-nav-link text-white">Pools</a>
+            <a href="/listings" class="footer-nav-link text-white">Castles</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3: Hosting -->
+      <div class="col-12 col-sm-6 col-md-6 col-lg-2">
+        <div class="footer-column text-white">
+          <h6 class="footer-links-header text-uppercase mb-3">Hosting</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="/listings/new" class="footer-nav-link text-white">Add Your Hut</a>
+            <a href="#" class="footer-nav-link text-white">Host Resources</a>
+            <a href="#" class="footer-nav-link text-white">Community</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 4: Support -->
+      <div class="col-12 col-sm-6 col-md-6 col-lg-2">
+        <div class="footer-column text-white">
+          <h6 class="footer-links-header text-uppercase mb-3">Support</h6>
+          <div class="d-flex flex-column gap-2">
+            <a href="/listings" class="footer-nav-link text-white">Privacy</a>
+            <a href="/listings" class="footer-nav-link text-white">Terms</a>
+            <a href="/listings" class="footer-nav-link text-white">Sitemap</a>
+            <a href="/listings" class="footer-nav-link text-white">Company Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom border separator -->
+    <hr class="my-4 border-secondary opacity-25" />
+
+    <!-- Bottom Legal Bar Container Grid -->
+    <div class="row align-items-center justify-content-between g-3 text-white-50 small">
+      <div class="col-12 col-md-auto text-center text-md-start order-2 order-md-1">
+        <p class="m-0">© 2026 CozyStay Private Limited. All rights reserved.</p>
+      </div>
+      <div class="col-12 col-md-auto order-1 order-md-2">
+        <div class="d-flex justify-content-center justify-content-md-end gap-3">
+          <a href="/listings" class="footer-nav-link text-white-50 small d-inline">Privacy</a>
+          <a href="/listings" class="footer-nav-link text-white-50 small d-inline">Terms</a>
+          <a href="/listings" class="footer-nav-link text-white-50 small d-inline">Sitemap</a>
+        </div>
       </div>
     </div>
 
-    <!-- Explore -->
-    <div class="footer-column">
-      <h6>Explore</h6>
-      <a href="/listings">Amazing Views</a>
-<a href="/listings">Trending</a>
-<a href="/listings">Camping</a>
-<a href="/listings">Pools</a>
-<a href="/listings">Castles</a>
-    </div>
-
-    <!-- Hosting -->
-    <div class="footer-column">
-      <h6>Hosting</h6>
-      <a href="/listings/new">Add Your Hut</a>
-      <a href="#">Host Resources</a>
-      <a href="#">Community</a>
-    </div>
-
-    <!-- Support -->
-    <div class="footer-column">
-      <h6>Support</h6>
-      <a href="/listings">Privacy</a>
-      <a href="/listings">Terms</a>
-      <a href="/listings">Sitemap</a>
-      <a href="/listings">Company Details</a>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2025 CozyStay Private Limited. All rights reserved.</p>
-
-    <div class="footer-bottom-links">
-      <a href="/listings">Privacy</a>
-      <a href="/listings">Terms</a>
-      <a href="/listingsc">Sitemap</a>
-    </div>
   </div>
 </footer>

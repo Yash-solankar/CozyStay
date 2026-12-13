@@ -1,17 +1,24 @@
-const { required } = require("joi");
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
-const passportLocalMongoose = require("passport-local-mongoose").default;
-
 
 const userSchema = new Schema({
+    username: {
+        type: String,
+        required: true,
+        unique: true,
+        trim: true
+    },
     email: {
+        type: String,
+        required: true,
+        unique: true,
+        lowercase: true,
+        trim: true
+    },
+    password: {            // stores the bcrypt HASH, never the plain password
         type: String,
         required: true
     }
-    //By default passport-local mongoose will add a username, hash and salt field to store the username, the hashed password and the salt value. so we are free to create schema for user and password or otherwise passport will create it
 });
 
-userSchema.plugin(passportLocalMongoose);
-
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.model("User", userSchema);

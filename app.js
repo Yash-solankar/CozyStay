@@ -1,8 +1,6 @@
-
 if (process.env.NODE_ENV != "production") {
     require("dotenv").config();
 }
-
 
 const express = require("express");
 const app = express();
@@ -11,119 +9,62 @@ const mongoose = require("mongoose");
 const path = require("path");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
+const cookieParser = require("cookie-parser");
 const ExpressError = require("./utilis/ExpressError.js");
-const session = require("express-session");
-const { MongoStore } = require("connect-mongo");
-const flash = require("connect-flash");
-const passport = require("passport");
-const LocalStrategy = require("passport-local");
-const User = require("./models/user.js");
-
-
+const { loadUser } = require("./middleware.js");
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
-const Listing = require("./models/listing");
-const { error } = require("console");
 
 main().then(() => {
     console.log("Connected to DB");
-})
-    .catch((err) => {
-        console.log(err);
-    });
+}).catch((err) => {
+    console.log(err);
+});
 
 async function main() {
-    console.log("ATLASDB_URL exists:", !!process.env.ATLASDB_URL);
-    console.log("NODE_ENV:", process.env.NODE_ENV);
     await mongoose.connect(process.env.ATLASDB_URL);
 }
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+app.engine("ejs", ejsMate);
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
-app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
+app.use(cookieParser());
 
-const store = MongoStore.create({
-    mongoUrl: process.env.ATLASDB_URL,
-    crypto: {
-        secret: process.env.SECRET,
-    },
-    touchAfter: 24 * 3600,
-});
+// ---- Flash messages using cookies (replaces connect-flash, no session needed) ----
+app.use((req, res, next) => {
+    // same call style as before: req.flash("success", "message")
+    req.flash = (type, message) => {
+        res.cookie(`flash_${type}`, message, { maxAge: 10 * 1000, httpOnly: true, sameSite: "lax" });
+    };
 
-store.on("error", (err) => {
-    console.log("ERROR in MONGO SESSION STORE", err);
-});
-
-//session
-app.use(
-    session({
-        store,
-        secret: process.env.SECRET,
-        resave: false,
-        saveUninitialized: true,
-        cookie: {
-            expires: Date.now() + 7 * 24 * 60 * 60 * 1000,  //expires after 7 days
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            httpOnly: true,
+    res.locals.success = [];
+    res.locals.error = [];
+    for (const type of ["success", "error"]) {
+        const message = req.cookies[`flash_${type}`];
+        if (message) {
+            res.locals[type] = [message];
+            res.clearCookie(`flash_${type}`);
         }
-    })
-);
+    }
+    next();
+});
 
-
-//flash
-app.use(flash());
-
-//Passport
-app.use(passport.initialize());
-app.use(passport.session());
-passport.use(new LocalStrategy(User.authenticate()));
-
-passport.serializeUser(User.serializeUser());
-passport.deserializeUser(User.deserializeUser());
+// ---- Auth: reads JWT cookie, sets req.user and res.locals.currUser ----
+app.use(loadUser);
 
 app.use((req, res, next) => {
-    res.locals.success = req.flash("success");
-    res.locals.error = req.flash("error");
-    res.locals.currUser = req.user;
     res.locals.currentPath = req.path;
     next();
 });
 
-
-
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
-
-
-
-
-// app.get("/testListing", async (req, res)=>{
-// Temporary route to create a sample listing with coordinates and redirect to its page
-app.get('/makeSample', async (req, res) => {
-    try {
-        const sampleListing = new Listing({
-            title: 'Sample Villa',
-            description: 'A sample listing for map testing',
-            price: 100,
-            location: 'Bengaluru',
-            country: 'India',
-            latitude: 12.9716,
-            longitude: 77.5946
-        });
-        await sampleListing.save();
-        console.log('Sample listing created:', sampleListing._id);
-        res.redirect(`/listings/${sampleListing._id}`);
-    } catch (e) {
-        console.error(e);
-        res.status(500).send('Failed to create sample listing');
-    }
-});
 
 app.all(/.*/, (req, res, next) => {
     next(new ExpressError(404, "Page Not Found!"));
@@ -131,7 +72,6 @@ app.all(/.*/, (req, res, next) => {
 
 app.use((err, req, res, next) => {
     let { statusCode = 500, message = "Something went wrong" } = err;
-    // res.status(statusCode).send(message);
     res.status(statusCode).render("error.ejs", { message });
 });
 
